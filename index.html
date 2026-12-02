@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Niti Kothari – Software Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F2F4F1;
+  --surface: #FFFFFF;
+  --ink: #1C2B2E;
+  --muted: #53646A;
+  --line: #D3DBD7;
+  --accent: #E5A02D;
+  --on-accent: #1C2B2E;
+  --link: #266670;
+  --tint-a: #DCE9E6;
+  --tint-b: #F6E3BF;
+  --tint-c: #E4DDEF;
+  --shape: #1C2B2E;
+  --display: 'Bricolage Grotesque', 'Inter Display', 'Inter', system-ui, sans-serif;
+  --body: 'Newsreader', 'Source Serif 4', Georgia, 'Times New Roman', serif;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #121A1C; --surface: #1A2528; --ink: #EAF0EE; --muted: #9FB1B4; --line: #2B3A3D;
+    --accent: #F0B54A; --link: #86C6CE; --tint-a: #1F3438; --tint-b: #3A3020; --tint-c: #2C2738; --shape: #EAF0EE;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #121A1C; --surface: #1A2528; --ink: #EAF0EE; --muted: #9FB1B4; --line: #2B3A3D;
+  --accent: #F0B54A; --link: #86C6CE; --tint-a: #1F3438; --tint-b: #3A3020; --tint-c: #2C2738; --shape: #EAF0EE;
+}
+html { scroll-padding-top: env(safe-area-inset-top, 0px); scroll-behavior: smooth; }
+*, *::before, *::after { box-sizing: inherit; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 1.125rem; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+a { color: var(--link); text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+h1, h2, h3 { font-family: var(--display); line-height: 1.08; margin: 0; letter-spacing: -0.02em; }
+p { margin: 0; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 48px); }
+section { padding: clamp(56px, 9vw, 112px) 0; }
+.sec-head { max-width: 640px; margin-bottom: clamp(32px, 5vw, 56px); }
+.sec-head h2 { font-size: clamp(1.9rem, 4vw, 2.75rem); }
+.sec-head p { color: var(--muted); margin-top: 14px; }
+
+/* header */
+.top { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 24px 0; flex-wrap: wrap; }
+.brand { font-family: var(--display); font-weight: 700; font-size: 1.15rem; color: var(--ink); text-decoration: none; letter-spacing: -0.01em; }
+.top nav { display: flex; gap: clamp(14px, 3vw, 28px); flex-wrap: wrap; font-family: var(--display); font-size: 0.98rem; }
+.top nav a { color: var(--ink); text-decoration: none; padding: 4px 0; border-bottom: 2px solid transparent; }
+.top nav a:hover { border-bottom-color: var(--accent); }
+
+/* hero */
+.hero { padding-top: clamp(40px, 8vw, 96px); padding-bottom: clamp(56px, 9vw, 104px); }
+.hero .role { font-family: var(--display); font-size: 1.05rem; color: var(--muted); margin-bottom: 22px; }
+.hero h1 { font-size: clamp(2.6rem, 8vw, 5.6rem); font-weight: 700; max-width: 14ch; letter-spacing: -0.035em; }
+.hero h1 .ln { display: block; }
+.hero .value { max-width: 38em; margin-top: 30px; font-size: clamp(1.15rem, 2vw, 1.35rem); color: var(--ink); }
+.cta { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 36px; }
+.btn { display: inline-block; font-family: var(--display); font-weight: 600; font-size: 1.02rem; padding: 14px 24px; border-radius: 999px; text-decoration: none; transition: transform .15s ease; }
+.btn:hover { transform: translateY(-2px); }
+.btn.primary { background: var(--accent); color: var(--on-accent); }
+.btn.ghost { border: 2px solid var(--ink); color: var(--ink); padding: 12px 22px; }
+.hero .note { margin-top: 44px; color: var(--muted); font-size: 1rem; display: flex; gap: 10px; align-items: center; }
+.hero .note i { width: 10px; height: 10px; border-radius: 50%; background: #4FA37A; display: inline-block; flex: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero h1 .ln { opacity: 0; transform: translateY(14px); animation: rise .8s cubic-bezier(.2,.7,.2,1) forwards; }
+  .hero h1 .ln:nth-child(2) { animation-delay: .18s; }
+  .hero h1 .ln:nth-child(3) { animation-delay: .36s; }
+  @keyframes rise { to { opacity: 1; transform: none; } }
+}
+
+/* projects */
+.project { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(24px, 5vw, 64px); align-items: start; padding: clamp(32px, 5vw, 56px) 0; border-top: 1px solid var(--line); }
+.project:last-of-type { border-bottom: 1px solid var(--line); }
+.thumb { border-radius: 20px; overflow: hidden; aspect-ratio: 4 / 3.4; }
+.thumb svg { width: 100%; height: 100%; display: block; }
+.project h3 { font-size: clamp(1.5rem, 2.8vw, 2.05rem); }
+.project .who { font-family: var(--display); color: var(--muted); margin-top: 8px; font-size: 1rem; }
+.impact { margin-top: 22px; font-family: var(--display); font-weight: 600; font-size: clamp(1.15rem, 2vw, 1.4rem); line-height: 1.3; padding: 14px 18px; border-left: 5px solid var(--accent); background: var(--surface); border-radius: 0 12px 12px 0; letter-spacing: -0.01em; }
+.problem { margin-top: 20px; max-width: 34em; }
+.problem b { font-family: var(--display); font-weight: 600; }
+dl.facts { display: grid; grid-template-columns: auto 1fr; gap: 6px 18px; margin: 22px 0 0; font-size: 0.98rem; }
+dl.facts dt { font-family: var(--display); color: var(--muted); }
+dl.facts dd { margin: 0; }
+
+/* skills */
+.core { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+.core div { background: var(--surface); padding: 22px; border-radius: 14px; }
+.core h3 { font-size: 1.15rem; margin-bottom: 8px; }
+.core p { font-size: 1rem; color: var(--muted); line-height: 1.5; }
+.skills-cols { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: clamp(32px, 6vw, 80px); margin-top: clamp(40px, 6vw, 72px); }
+.skills-cols h3 { font-size: 1.35rem; margin-bottom: 18px; }
+.tool { display: grid; grid-template-columns: 9.5rem 1fr 7.5rem; gap: 14px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 1rem; }
+.tool span:first-child { font-family: var(--display); font-weight: 600; }
+.meter { height: 8px; border-radius: 99px; background: var(--line); overflow: hidden; }
+.meter i { display: block; height: 100%; background: var(--accent); border-radius: 99px; }
+.tool .lvl { color: var(--muted); font-size: 0.92rem; text-align: right; }
+.domains { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.domains li { border: 1.5px solid var(--ink); padding: 8px 16px; border-radius: 999px; font-family: var(--display); font-size: 0.97rem; }
+
+/* proof */
+.logos { display: flex; flex-wrap: wrap; gap: 14px 40px; font-family: var(--display); font-weight: 700; font-size: 1.25rem; color: var(--muted); margin-bottom: clamp(36px, 5vw, 60px); letter-spacing: -0.01em; }
+.quotes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+blockquote { margin: 0; background: var(--surface); padding: 26px; border-radius: 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 22px; }
+blockquote p { font-size: 1.1rem; line-height: 1.55; }
+blockquote footer { font-family: var(--display); font-size: 0.95rem; }
+blockquote footer span { display: block; color: var(--muted); }
+.wins { list-style: none; padding: 0; margin: clamp(36px, 5vw, 56px) 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.wins li { border-top: 3px solid var(--accent); padding-top: 14px; font-size: 1rem; }
+.wins b { display: block; font-family: var(--display); font-size: 1.15rem; }
+
+/* about */
+.about { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(28px, 6vw, 80px); align-items: start; }
+.about h2 { font-size: clamp(1.9rem, 4vw, 2.75rem); }
+.about p + p { margin-top: 16px; }
+.about .more { display: inline-block; margin-top: 22px; font-family: var(--display); font-weight: 600; }
+
+/* footer */
+footer.site { background: var(--ink); color: var(--bg); padding: clamp(48px, 8vw, 88px) 0 40px; }
+footer.site a { color: var(--bg); }
+footer.site h2 { font-size: clamp(2rem, 5vw, 3.4rem); max-width: 16ch; }
+.foot-grid { display: flex; flex-wrap: wrap; gap: 32px 72px; margin-top: 36px; font-size: 1.05rem; }
+.foot-grid h3 { font-size: 0.95rem; font-weight: 600; opacity: .7; margin-bottom: 8px; letter-spacing: 0; }
+.foot-grid p, .foot-grid a { display: block; line-height: 1.8; }
+.fine { margin-top: 52px; font-size: .92rem; opacity: .65; }
+
+@media (max-width: 900px) {
+  .project, .about, .skills-cols { grid-template-columns: 1fr; }
+  .core { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .quotes, .wins { grid-template-columns: 1fr; }
+}
+@media (max-width: 520px) {
+  .core { grid-template-columns: 1fr; }
+  .tool { grid-template-columns: 1fr 5.5rem; }
+  .tool .meter { grid-column: 1 / -1; order: 3; }
+  .tool .lvl { text-align: right; }
+}
+
+@media print {
+  :root { --bg: #F2F4F1; --surface: #FFFFFF; --ink: #1C2B2E; --muted: #53646A; --line: #D3DBD7; --accent: #E5A02D; --link: #266670; --tint-a: #DCE9E6; --tint-b: #F6E3BF; --tint-c: #E4DDEF; --shape: #1C2B2E; padding: 0; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .project, blockquote, .core div, .wins li, .tool { break-inside: avoid; }
+  section { break-inside: auto; padding: 44px 0; }
+  .sec-head, h3 { break-after: avoid; }
+}
+
+.todo { background: color-mix(in srgb, var(--accent) 35%, transparent); padding: 1px 6px; border-radius: 4px; font-style: normal; }
+.todo-card { border: 2px dashed var(--muted); background: transparent; }
+.quotes.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.also { margin-top: 28px; color: var(--muted); max-width: 44em; font-size: 1rem; }
+@media (max-width: 900px) { .quotes.two { grid-template-columns: 1fr; } }
+
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="#top">Niti Kothari</a>
+    <nav aria-label="Main">
+      <a href="#work">Work</a>
+      <a href="#skills">Skills</a>
+      <a href="#proof">Proof</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+</div>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <p class="role">Software Engineer specializing in cloud backends and applied ML</p>
+      <h1>
+        <span class="ln">I build the parts</span>
+        <span class="ln">of software</span>
+        <span class="ln">people feel.</span>
+      </h1>
+      <p class="value">Fast responses, calm releases, and not being wrongly flagged are all part of the user experience. I build the services behind them: APIs that answer in under 100 ms, deployments that go out 50% faster, and fraud checks that leave honest customers alone.</p>
+      <div class="cta">
+        <a class="btn primary" href="#work">See my work</a>
+        <a class="btn ghost" href="#contact">Say hello</a>
+      </div>
+      <p class="note"><i aria-hidden="true"></i>Open to Software Development Engineer internships.</p>
+    </div>
+  </section>
+
+  <section id="work" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Three things I’ve built</h2>
+        <p>What the problem was, what I did about it, and what changed afterward.</p>
+      </div>
+
+      <article class="project">
+        <div class="thumb" role="img" aria-label="Diagram of three connected services for ingesting, processing and analyzing data, with an automated release pipeline beneath">
+          <svg viewBox="0 0 400 340" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" font-family="'Bricolage Grotesque','Inter',sans-serif" font-size="13" font-weight="600"><rect width="400" height="340" fill="var(--tint-a)"/>
+            <g fill="var(--surface)" stroke="var(--shape)" stroke-width="3"><rect x="28" y="80" width="96" height="64" rx="14"/><rect x="152" y="80" width="96" height="64" rx="14"/><rect x="276" y="80" width="96" height="64" rx="14"/></g>
+            <g fill="var(--shape)" text-anchor="middle"><text x="76" y="117">Ingest</text><text x="200" y="117">Process</text><text x="324" y="117">Analyze</text></g>
+            <g stroke="var(--shape)" stroke-width="3" fill="none" stroke-linecap="round"><path d="M127 112h22M251 112h22"/><path d="M143 106l7 6-7 6M267 106l7 6-7 6"/></g>
+            <rect x="28" y="190" width="344" height="86" rx="14" fill="var(--bg)"/>
+            <g fill="var(--accent)"><rect x="48" y="214" width="84" height="38" rx="19"/><rect x="158" y="214" width="84" height="38" rx="19"/><rect x="268" y="214" width="84" height="38" rx="19"/></g>
+            <g fill="#1C2B2E" text-anchor="middle"><text x="90" y="238">Build</text><text x="200" y="238">Test</text><text x="310" y="238">Deploy</text></g></svg>
+        </div>
+        <div>
+          <h3>Services and releases that don’t slow a team down</h3>
+          <p class="who">Munsow Technologies · Software Engineering Intern</p>
+          <p class="impact">Releases went out 50% faster, and monthly cloud costs fell 20%.</p>
+          <p class="problem"><b>The problem.</b> Data ingestion, processing and analytics had to work together, and changes needed to reach every environment reliably without slowing the team down.</p>
+          <dl class="facts">
+            <dt>Timeline</dt><dd>Dec 2023 – Jun 2026</dd>
+            <dt>Team</dt><dd>5 people</dd>
+            <dt>Also</dt><dd>Secure REST APIs with sub-100 ms latency for internal dashboards and partner apps</dd>
+            <dt>Tools</dt><dd>FastAPI, Docker, AWS (EC2, S3, RDS, DynamoDB), GitHub Actions, Kubernetes, Terraform</dd>
+          </dl>
+        </div>
+      </article>
+
+      <article class="project">
+        <div class="thumb" role="img" aria-label="Scatter of many ordinary transactions with a few unusual ones highlighted, and the score improving from 0.71 to 0.84">
+          <svg viewBox="0 0 400 340" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" font-family="'Bricolage Grotesque','Inter',sans-serif" font-weight="700"><rect width="400" height="340" fill="var(--tint-b)"/>
+            <rect x="32" y="32" width="336" height="190" rx="16" fill="var(--surface)"/>
+            <g fill="var(--shape)" opacity=".35"><circle cx="90" cy="150" r="5"/><circle cx="112" cy="130" r="5"/><circle cx="130" cy="160" r="5"/><circle cx="150" cy="120" r="5"/><circle cx="170" cy="148" r="5"/><circle cx="190" cy="132" r="5"/><circle cx="208" cy="165" r="5"/><circle cx="226" cy="118" r="5"/><circle cx="246" cy="146" r="5"/><circle cx="104" cy="104" r="5"/><circle cx="160" cy="96" r="5"/><circle cx="214" cy="100" r="5"/><circle cx="262" cy="124" r="5"/><circle cx="140" cy="186" r="5"/><circle cx="196" cy="190" r="5"/><circle cx="250" cy="176" r="5"/></g>
+            <g fill="var(--accent)" stroke="var(--shape)" stroke-width="2"><circle cx="318" cy="70" r="8"/><circle cx="336" cy="104" r="8"/><circle cx="300" cy="190" r="8"/></g>
+            <path d="M286 52 q54 -12 70 46" fill="none" stroke="var(--shape)" stroke-width="2" stroke-dasharray="5 5"/>
+            <g text-anchor="middle" fill="var(--shape)"><text x="110" y="270" font-size="40">0.71</text><text x="200" y="270" font-size="30" opacity=".5">→</text><text x="290" y="270" font-size="40">0.84</text><text x="200" y="304" font-size="14" font-weight="500" opacity=".7">fraud detection F1 score</text></g></svg>
+        </div>
+        <div>
+          <h3>Catching fraud without blocking honest customers</h3>
+          <p class="who">AI-Powered Fraud Detection System · Developer</p>
+          <p class="impact">F1 score rose from 0.71 to 0.84, and false positives dropped 25%.</p>
+          <p class="problem"><b>The problem.</b> Across 500,000+ transactions, the starting model flagged too many honest purchases and missed too much real fraud.</p>
+          <dl class="facts">
+            <dt>Timeline</dt><dd>Jul – Sep 2023</dd>
+            <dt>Team</dt><dd>Solo project</dd>
+            <dt>Also</dt><dd>Accuracy up 15%; server response time cut 50%, with real-time predictions under 100 ms at p99</dd>
+            <dt>Tools</dt><dd>Python, Scikit-learn, Isolation Forest, SVM, Django REST, SQLite</dd>
+          </dl>
+        </div>
+      </article>
+
+      <article class="project">
+        <div class="thumb" role="img" aria-label="Illustration of a real-time chat with messages appearing on both sides of a conversation">
+          <svg viewBox="0 0 400 340" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice"><rect width="400" height="340" fill="var(--tint-c)"/>
+            <rect x="60" y="36" width="280" height="268" rx="20" fill="var(--surface)" stroke="var(--shape)" stroke-width="3"/>
+            <rect x="84" y="64" width="150" height="40" rx="18" fill="var(--bg)"/><rect x="100" y="80" width="90" height="8" rx="4" fill="var(--shape)" opacity=".5"/>
+            <rect x="166" y="120" width="150" height="40" rx="18" fill="var(--accent)"/><rect x="182" y="136" width="100" height="8" rx="4" fill="#1C2B2E" opacity=".7"/>
+            <rect x="84" y="176" width="120" height="40" rx="18" fill="var(--bg)"/><rect x="100" y="192" width="70" height="8" rx="4" fill="var(--shape)" opacity=".5"/>
+            <rect x="196" y="232" width="120" height="40" rx="18" fill="var(--accent)"/><rect x="212" y="248" width="60" height="8" rx="4" fill="#1C2B2E" opacity=".7"/></svg>
+        </div>
+        <div>
+          <h3>Messaging that feels instant</h3>
+          <p class="who">Real-Time Chat Application · Developer</p>
+          <p class="impact">Daily user interactions increased by 50%.</p>
+          <p class="problem"><b>The problem.</b> Conversations needed to feel immediate for many people at once, while the front end and back end stayed independent enough to scale on their own.</p>
+          <dl class="facts">
+            <dt>Timeline</dt><dd>Aug – Sep 2023</dd>
+            <dt>Team</dt><dd>Solo project</dd>
+            <dt>Tools</dt><dd>TypeScript, React, Node.js, Express.js, WebSocket</dd>
+          </dl>
+        </div>
+      </article>
+      <p class="also">Also built: a College Management System (Flask, MySQL) that cut administrative processing time by 35% across 500+ student records, with no unauthorized access incidents.</p>
+    </div>
+  </section>
+
+  <section id="skills" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>What I’m good at</h2>
+        <p>The things I reach for most, and where I’ve actually used them.</p>
+      </div>
+      <div class="core">
+        <div><h3>Backend services and APIs</h3><p>FastAPI microservices and secure REST APIs built to stay fast under load.</p></div>
+        <div><h3>Cloud and delivery</h3><p>AWS, Docker, Kubernetes and Terraform, with CI/CD that makes releases boring.</p></div>
+        <div><h3>Applied machine learning</h3><p>Fraud models trained and served on 500K+ transactions.</p></div>
+        <div><h3>Full-stack web</h3><p>React, TypeScript, Node.js, Flask and Django, from database to browser.</p></div>
+      </div>
+
+      <div class="skills-cols">
+        <div>
+          <h3>Tools</h3>
+          <div class="tool"><span>Python</span><span class="meter" role="img" aria-label="90 percent"><i style="width:90%"></i></span><span class="lvl">Work + projects</span></div>
+          <div class="tool"><span>FastAPI, Django, Flask</span><span class="meter" role="img" aria-label="80 percent"><i style="width:80%"></i></span><span class="lvl">Work + projects</span></div>
+          <div class="tool"><span>AWS</span><span class="meter" role="img" aria-label="80 percent"><i style="width:80%"></i></span><span class="lvl">Work</span></div>
+          <div class="tool"><span>Docker &amp; CI/CD</span><span class="meter" role="img" aria-label="80 percent"><i style="width:80%"></i></span><span class="lvl">Work</span></div>
+          <div class="tool"><span>SQL &amp; NoSQL</span><span class="meter" role="img" aria-label="75 percent"><i style="width:75%"></i></span><span class="lvl">Work + projects</span></div>
+          <div class="tool"><span>React &amp; TypeScript</span><span class="meter" role="img" aria-label="70 percent"><i style="width:70%"></i></span><span class="lvl">Projects</span></div>
+          <div class="tool"><span>Scikit-learn</span><span class="meter" role="img" aria-label="65 percent"><i style="width:65%"></i></span><span class="lvl">Projects</span></div>
+        </div>
+        <div>
+          <h3>Where I’ve worked</h3>
+          <ul class="domains">
+            <li>Fraud and payments analytics</li><li>Data platforms</li><li>Cloud infrastructure</li><li>Real-time messaging</li><li>Education software</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="proof" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Proof, in numbers and in people’s words</h2>
+      </div>
+      <div class="logos" aria-label="Organizations I have studied or worked with">
+        <span>Munsow Technologies</span><span>Northeastern University</span><span>Gujarat Technological University</span><span>L.J. Institute of Engineering and Technology</span>
+      </div>
+      <ul class="wins" style="margin-top:0;margin-bottom:clamp(36px,5vw,60px)">
+        <li><b>10,000+ daily users</b>Served by the systems I helped build</li>
+        <li><b>50% faster releases</b>Through automated CI/CD pipelines</li>
+        <li><b>F1 up from 0.71 to 0.84</b>On a 500K+ transaction fraud dataset</li>
+      </ul>
+      <div class="quotes two">
+        <blockquote>
+          <p>“Niti joined Munsow as an intern and quickly took ownership of real production work. She designed backend microservices with FastAPI and Docker that made our data ingestion and analytics pipelines easier to build on, and her REST APIs reliably served our internal dashboards and partners with fast response times. She also moved our releases onto automated CI/CD pipelines and helped bring our AWS costs down by 20%. Niti learns quickly, communicates clearly, and delivers work we could count on.”</p>
+          <footer>Arpitha Manda<span>Founder, Munsow Technologies Pvt Ltd</span></footer>
+        </blockquote>
+        <blockquote>
+          <p>“I worked with Niti on our Data Structures and Algorithms project during our Bachelor’s, and she was the teammate everyone wants. She broke problems down logically, wrote clean and well-reasoned code, and was always willing to explain her approach so the rest of us could follow. She stayed calm when we hit tough bugs and kept the team moving. I’d gladly work with her again.”</p>
+          <footer>Foram Joshi<span>Project teammate, B.E. Computer Science and Engineering</span><span>L.J. Institute of Engineering and Technology, Gujarat Technological University</span></footer>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" style="padding-top:0">
+    <div class="wrap about">
+      <h2>A little about me</h2>
+      <div>
+        <p>I studied computer engineering in Ahmedabad and I’m now doing my M.S. in Software Engineering Systems at Northeastern, in Boston.</p>
+        <p>I started with Flask and Django projects, then spent my internship at Munsow Technologies building the services that internal dashboards and partner apps depend on. What I care about is the part users feel: pages that answer quickly, releases that don’t break, and fraud checks that don’t block honest customers. I like clean code, good documentation, and learning from code reviews.</p>
+        <p>I’m looking for a software development engineer internship where I can ship real features and own something small from start to finish.</p>
+        <a class="more" href="#contact">Read the full story</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site" id="contact">
+  <div class="wrap">
+    <h2>Looking for an intern who ships? Let’s talk.</h2>
+    <div class="foot-grid">
+      <div><h3>Email</h3><a href="mailto:nitikothari03@gmail.com">nitikothari03@gmail.com</a></div>
+      <div><h3>Based in</h3><p>Boston, MA</p></div>
+      <div><h3>Elsewhere</h3><a href="https://www.linkedin.com/in/kothari-n/">LinkedIn</a><a href="https://github.com/NitiKothari03">GitHub</a></div>
+      <div><h3>Résumé</h3><a href="resume.pdf">Download as PDF</a></div>
+    </div>
+    <p class="fine">© 2026 Niti Kothari</p>
+  </div>
+</footer>
+
+</body>
+</html>
